@@ -43,8 +43,6 @@ const heroSlides = [
   },
 ];
 
-const trustIndicators = ["3+ Rute Populer", "Guide Lokal", "Private & Group Trip"];
-
 function HeroAutoPlay({ paused }: { paused: boolean }) {
   const { emblaApi } = useCarousel();
 
@@ -96,7 +94,7 @@ export function HeroSection() {
         <SliderContainer>
           {heroSlides.map((slide) => (
             <Slider key={slide.id} className="basis-full">
-              <div className="relative min-h-[76vh] w-full overflow-hidden rounded-none md:min-h-[82vh]">
+              <div className="relative min-h-[68svh] w-full overflow-hidden rounded-none sm:min-h-[72svh] md:min-h-[82vh]">
                 <Image
                   src={slide.src}
                   alt={slide.alt}
@@ -113,33 +111,24 @@ export function HeroSection() {
         </SliderContainer>
 
         <div className="pointer-events-none absolute inset-0 z-20">
-          <div className="mx-auto flex h-full w-full items-end justify-start px-4 py-8 sm:px-6 md:items-center md:py-12 lg:px-10">
-            <div className="pointer-events-auto w-full max-w-xl bg-black/45 p-5 text-left backdrop-blur-[1px] md:max-w-2xl md:p-8 lg:ml-6">
+          <div className="mx-auto flex h-full w-full items-end justify-start px-4 py-6 sm:px-6 md:items-center md:py-12 lg:px-10">
+            <div className="pointer-events-auto w-full max-w-xl bg-black/45 p-4 text-left backdrop-blur-[1px] sm:p-5 md:max-w-2xl md:p-8 lg:ml-6">
               <p className="text-xs uppercase tracking-[0.2em] text-white/75">Web Trekking Sentul</p>
-              <h1 className="mt-4 text-4xl leading-[0.95] tracking-tight text-white md:text-6xl lg:text-7xl">
+              <h1 className="mt-3 text-2xl leading-[1.08] tracking-tight text-white sm:text-3xl md:mt-4 md:text-4xl md:leading-tight lg:text-5xl">
                 Trekking Sentul Bogor dengan Guide Lokal dan Rute yang Aman
               </h1>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-white/85 md:text-lg">
-                Nikmati private trekking Sentul untuk liburan yang lebih tenang dan berkesan, dengan
-                pilihan rute fleksibel untuk pemula, keluarga, komunitas, dan corporate gathering.
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button asChild className="h-12 rounded-none bg-white px-6 text-sm text-[#101210] hover:bg-white/90">
+              <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
+                <Button asChild className="h-11 w-full rounded-none bg-white px-5 text-sm text-[#101210] hover:bg-white/90 sm:h-12 sm:w-auto sm:px-6">
                   <Link href="#kontak">Booking via WhatsApp</Link>
                 </Button>
-                <Button asChild variant="outline" className="h-12 rounded-none bg-white/20 px-6 text-sm text-white hover:bg-white/25">
+                <Button asChild variant="outline" className="h-11 w-full rounded-none bg-white/20 px-5 text-sm text-white hover:bg-white/25 sm:h-12 sm:w-auto sm:px-6">
                   <Link href="#paket">Lihat Paket</Link>
                 </Button>
               </div>
-
-              <div className="mt-8 grid grid-cols-1 md:grid-cols-3">
-                {trustIndicators.map((item) => (
-                  <div key={item} className="py-3">
-                    <p className="text-sm leading-6 text-white/90">{item}</p>
-                  </div>
-                ))}
-              </div>
+              <p className="mt-4 hidden max-w-xl text-sm leading-6 text-white/85 md:block">
+                Private trekking dengan guide lokal berpengalaman, rute aman, dan itinerary fleksibel
+                untuk pemula, keluarga, maupun group trip.
+              </p>
             </div>
           </div>
         </div>

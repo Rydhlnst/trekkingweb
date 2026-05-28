@@ -1,8 +1,9 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { HTMLMotionProps, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import type React from 'react';
+import { useEffect, useState } from 'react';
 
 type Direction = 'up' | 'down' | 'left' | 'right';
 type AsTag =
@@ -74,6 +75,17 @@ export function ScrollAnimation({
   as: Component = 'div',
   ...props
 }: ScrollElementProps) {
+  const [disableAnimation, setDisableAnimation] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 1024px)');
+    const updateState = () => setDisableAnimation(mediaQuery.matches);
+
+    updateState();
+    mediaQuery.addEventListener('change', updateState);
+    return () => mediaQuery.removeEventListener('change', updateState);
+  }, []);
+
   const baseVariants = variants || generateVariants(direction);
   const modifiedVariants = {
     hidden: baseVariants.hidden,
@@ -87,12 +99,19 @@ export function ScrollAnimation({
   };
 
   const MotionComponent = motion[Component] as typeof motion.div;
+  const finalVariants = disableAnimation
+    ? {
+        hidden: { opacity: 1, x: 0, y: 0, filter: 'blur(0px)' },
+        visible: { opacity: 1, x: 0, y: 0, filter: 'blur(0px)' },
+      }
+    : modifiedVariants;
 
   return (
     <MotionComponent
-      whileInView='visible'
-      initial='hidden'
-      variants={modifiedVariants}
+      whileInView={disableAnimation ? undefined : 'visible'}
+      initial={disableAnimation ? false : 'hidden'}
+      animate={disableAnimation ? 'visible' : undefined}
+      variants={finalVariants}
       viewport={viewport as any}
       className={cn(className)}
       {...props}

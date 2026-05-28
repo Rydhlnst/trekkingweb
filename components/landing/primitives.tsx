@@ -14,7 +14,7 @@ type SectionWrapperProps = {
 export function SectionWrapper({ id, className, children }: SectionWrapperProps) {
   return (
     <ScrollAnimation as="section" id={id} direction="up" className={cn("bg-[var(--surface-1)]", className)}>
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">{children}</div>
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">{children}</div>
     </ScrollAnimation>
   );
 }
