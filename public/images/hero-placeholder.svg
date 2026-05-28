@@ -1,0 +1,8 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#314E37"/>
+  <rect y="560" width="1200" height="240" fill="#243C29"/>
+  <path d="M0 560L240 320L430 520L640 270L900 560H0Z" fill="#4F6B53"/>
+  <path d="M300 560L520 360L720 560H300Z" fill="#6F896D"/>
+  <circle cx="980" cy="170" r="58" fill="#EF8F21"/>
+  <text x="70" y="120" fill="#F7F6F2" font-family="Arial, sans-serif" font-size="36">Hero Image Placeholder</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg width="900" height="700" viewBox="0 0 900 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="700" fill="#2C4732"/>
+  <rect y="500" width="900" height="200" fill="#223A28"/>
+  <path d="M0 500L160 300L360 500H0Z" fill="#5E7B5D"/>
+  <path d="M240 500L460 210L700 500H240Z" fill="#7C9678"/>
+  <path d="M520 500L700 280L900 500H520Z" fill="#4F6B53"/>
+  <text x="42" y="76" fill="#F7F6F2" font-family="Arial, sans-serif" font-size="28">Gallery Main Placeholder</text>
+</svg>
