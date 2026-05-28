@@ -1,5 +1,24 @@
-import { Icons } from '@/assets/icons/Icons';
-import preview from '@/assets/preview/Preview';
+const Icons = {
+  doc_icon5: null,
+  doc_icon4: null,
+  doc_star: null,
+  doc_icon3: null,
+  doc_circle: null,
+  doc_rectangle: null,
+  doc_icon2: null,
+  doc_triangle: null,
+} as const;
+
+const preview = {
+  carousel: '',
+  tabs: '',
+  faqs: '',
+  grid: '',
+  image_masking: '',
+  image_mousetrail: '',
+  sticky: '',
+  galleryNew: '',
+} as const;
 
 export function Link(props: { href?: string; children?: React.ReactNode }) {
   if (props.href?.startsWith('hover:')) {
